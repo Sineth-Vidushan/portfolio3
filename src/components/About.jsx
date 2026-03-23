@@ -1,0 +1,585 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
+import { FaGraduationCap, FaCertificate, FaMapMarkerAlt, FaExternalLinkAlt } from "react-icons/fa";
+
+export default function AboutPage() {
+    const containerRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end start"]
+    });
+
+    // Parallax effects
+    const titleY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        ["0%", "20%"]
+    );
+
+
+    const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+    const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+
+    // Education items with expandable state
+    const [expandedCard, setExpandedCard] = useState(null);
+
+    const educationItems = [
+        {
+            id: 1,
+            institution: "NSBM Green University",
+            period: "11/2022 - 12/2025",
+            degree: "BSc (Hons) Computer Science",
+            affiliation: "(Plymouth University – United Kingdom)",
+            logo: "/logos/nsbm.png",
+            certificateLink: "https://drive.google.com/drive/folders/1ZotVufai0UcdCXadiog_iwPG-9ApFwCI?usp=sharing",
+            modules: [
+                "Advanced Programming Concepts",
+                "Data Structures & Algorithms",
+                "Database Systems",
+                "Web Development",
+                "Software Engineering",
+                "Machine Learning",
+                "Cloud Computing",
+                "Mobile App Development"
+            ],
+            color: "from-blue-500/20 to-cyan-500/20",
+            icon: <FaGraduationCap className="w-6 h-6" />
+        },
+        {
+            id: 2,
+            institution: "FSD Academy",
+            period: "2023",
+            degree: "Certified Android Developer",
+            logo: "/logos/fsd.png",
+            certificateLink: "https://drive.google.com/file/d/196sSKKXexHaWy3TtUdClJ-nVvpdOQ0oy/view?usp=sharing",
+            modules: [
+                 "Java Programming",
+                "Android SDK & Architecture",
+                "Material Design Guidelines",
+                "Flutter Framework",
+                "Firebase Services",
+                "UI/UX Best Practices"
+            ],
+            color: "from-purple-500/20 to-pink-500/20",
+            icon: <FaCertificate className="w-6 h-6" />
+        },
+        {
+            id: 3,
+            institution: "ESoft Metro College",
+            period: "2019",
+            degree: "Pearson Assured Diploma in IT & English",
+            logo: "/logos/esoft.png",
+            certificateLink: "https://drive.google.com/file/d/1r7VGoN8P4ywEoV9mC79MXWo4hIMe1YJF/view?usp=drive_link",
+            modules: [
+                "Fundamentals of IT",
+                "Programming Basics",
+                "Networking Essentials",
+                "English Communication",
+                "Web Technologies",
+                "Database Fundamentals"
+            ],
+            color: "from-emerald-500/20 to-teal-500/20",
+            icon: <FaCertificate className="w-6 h-6" />
+        },
+        {
+            id: 4,
+            institution: "LinkedIn Learning",
+            period: "2022 - 2025",
+            degree: "Professional Skills Development",
+            logo: "/logos/in.jpg",
+            certificateLink: "https://www.linkedin.com/in/sineth-vidushan-772794255/details/certifications/",
+            modules: [
+                "Interactive Animations with CSS and JavaScript",
+                "Learning Node.js",
+                "UX Foundations: Style Guides and Design Systems",
+                "UX Foundations: Multidevice Design",
+                "Web Programming Foundations",
+
+            ],
+            color: "from-emerald-500/20 to-teal-500/20",
+            icon: <FaCertificate className="w-6 h-6" />
+        }
+    ];
+
+    // Education Logos for showcase
+    const educationLogos = [
+        {
+            id: 1,
+            name: "NSBM",
+            logo: "/logos/nsbm.png",
+            description: "BSc Computer Science",
+            color: "from-blue-500/20 to-cyan-500/20"
+        },
+        {
+            id: 2,
+            name: "Plymouth University",
+            logo: "/logos/ply.png",
+            description: "UK Partnership",
+            color: "from-purple-500/20 to-pink-500/20"
+        },
+        {
+            id: 3,
+            name: "FSD Academy",
+            logo: "/logos/fsd.png",
+            description: "Android Development",
+            color: "from-emerald-500/20 to-teal-500/20"
+        },
+        {
+            id: 4,
+            name: "ESoft",
+            logo: "/logos/esoft1.png",
+            description: "Diploma in IT",
+            color: "from-amber-500/20 to-orange-500/20"
+        },
+        // {
+        //     id: 5,
+        //     name: "Pearson",
+        //     logo: "/logos/per.png",
+        //     description: "Assured Diploma",
+        //     color: "from-red-500/20 to-rose-500/20"
+        // },
+        {
+            id: 6,
+            name: "LinkedIn Learning",
+            logo: "/logos/in.jpg",
+            description: "Professional Skills",
+            color: "from-blue-500/20 to-cyan-500/20"
+        }
+    ];
+
+    return (
+        <section
+            ref={containerRef}
+            className="relative min-h-screen bg-black overflow-hidden"
+        >
+            {/* Animated background */}
+            <div className="absolute inset-0">
+                <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:60px_60px]" />
+            </div>
+
+            {/* Floating shapes */}
+            <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-gradient-to-r from-blue-500/5 to-cyan-500/5 blur-3xl" />
+            <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-r from-purple-500/5 to-pink-500/5 blur-3xl" />
+
+            <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+                {/* Title Section with Parallax */}
+                <motion.div
+                    style={{ y: titleY }}
+                    className="max-w-6xl mx-auto mb-16 md:mb-24"
+                >
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        className="flex items-center gap-3 mb-8"
+                    >
+                        <div className="w-12 h-px bg-gradient-to-r from-white to-transparent" />
+                        <span className="text-sm text-gray-400 tracking-widest font-light">
+                            PROFESSIONAL PROFILE
+                        </span>
+                    </motion.div>
+
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.1 }}
+                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight mb-6"
+                    >
+                        <span className="text-white">About</span>
+                        <span className="block text-transparent bg-gradient-to-r from-white via-gray-300 to-gray-400 bg-clip-text">
+                            ...
+                        </span>
+                    </motion.h1>
+                </motion.div>
+
+                {/* Main Content Grid */}
+                <motion.div
+                    style={{ y: contentY }}
+                    className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    {/* Left Column: Personal Info & Bio */}
+                    <div className="space-y-8">
+                        {/* Personal Details Card */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.6 }}
+                            className="p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
+                            <h3 className="text-xl font-medium text-white mb-6">Personal Details</h3>
+
+                            <div className="space-y-6">
+                                {/* Full Name */}
+                                <div className="flex items-start gap-4">
+                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center">
+                                        <span className="text-lg">👤</span>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-gray-400 mb-1">Full Name</p>
+                                        <p className="text-lg text-white font-medium">
+                                            S.P. Sineth Vidushan Subasinghe
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Location */}
+                                <div className="flex items-start gap-4">
+                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500/20 to-teal-500/20 flex items-center justify-center">
+                                        <FaMapMarkerAlt className="w-5 h-5 text-emerald-400" />
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-gray-400 mb-1">Location</p>
+                                        <p className="text-lg text-white font-medium">
+                                            Veyangoda, Gampaha, Sri Lanka
+                                        </p>
+                                        <div className="flex items-center gap-2 mt-2">
+                                            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                            <span className="text-sm text-gray-400">UTC +5:30</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Status */}
+                                <div className="flex items-start gap-4">
+                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center">
+                                        <span className="text-lg">🚀</span>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-gray-400 mb-1">Status</p>
+                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                                            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                            <span className="text-sm text-emerald-400 font-medium">
+                                                Available for Opportunities
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+
+                        {/* Professional Bio */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.6, delay: 0.2 }}
+                            className="p-8 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
+                            <h3 className="text-xl font-medium text-white mb-6">Professional Summary</h3>
+
+                            <div className="space-y-4">
+                                <p className="text-gray-300 leading-relaxed">
+                                   I am a detail-oriented and enthusiastic fresh graduate with a strong foundation in development, and looking for 
+problems and making solutions to work better. I am interested in creating digital solutions that make it easy for 
+people to fulfill their needs and designing them to be used in a way that is satisfying. Working with these groups 
+and learning from them makes it even faster. 
+                                </p>
+
+                                <p className="text-gray-300 leading-relaxed">
+                                    In the near future, the internet will be faster, and there will be a 
+need to find solutions with error detection to increase socio-economic levels. I have been practicing for about 
+5 years and have been experimenting and learning various things, and I hope to turn it into knowledge through 
+more practical experiences.
+                                </p>
+
+                                {/* Key Attributes */}
+                                <div className="pt-6 mt-6 border-t border-white/10">
+                                    <h4 className="text-sm text-gray-400 mb-4 tracking-widest">KEY ATTRIBUTES</h4>
+                                    <div className="flex flex-wrap gap-3">
+                                        {[
+                                            "Computer Science",
+                                            "Design and Development",
+                                            "Quality engineering",
+                                            "Working with AI",
+                                            "Problem Solving",
+                                            "UI/UX Design",
+                                            "Learning And Adaptability",
+                                            "Detail-Oriented"
+                                        ].map((attr, idx) => (
+                                            <span
+                                                key={idx}
+                                                className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:bg-white/10 transition-colors duration-300"
+                                            >
+                                                {attr}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+
+                    {/* Right Column: Photo & Education */}
+                    <div className="space-y-8">
+                        {/* Profile Photo */}
+                        <motion.div
+  style={{ y: photoY }}
+  initial={{ opacity: 0, x: 30 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.6 }}
+  className="relative group"
+>
+  {/* Photo Container */}
+  <div className="relative h-[280px] sm:h-[320px] md:h-[400px] rounded-2xl overflow-hidden border border-white/10">
+
+    {/* Actual Image */}
+    <img
+      src="/images/cvimg.png"
+      alt="Sineth Vidushan"
+      className="absolute inset-0 w-full h-full object-cover"
+    />
+
+    {/* Gradient Overlay */}
+    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+    {/* Hover Glow */}
+    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-[1px]">
+      <div className="w-full h-full rounded-2xl bg-gradient-to-br from-blue-500/30 via-cyan-500/30 to-transparent" />
+    </div>
+  </div>
+
+  {/* Caption */}
+  <div className="mt-6 text-center">
+    <h3 className="text-xl font-medium text-white mb-1">
+      Sineth Vidushan
+    </h3>
+    <p className="text-gray-400 text-sm">
+      Full-Stack Developer & Designer
+    </p>
+  </div>
+</motion.div>
+
+
+                        {/* Education Section */}
+                        <motion.div
+                            initial={{ opacity: 0, x: 30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.6, delay: 0.2 }}>
+                            <div className="flex items-center gap-3 mb-6">
+                                <div className="w-8 h-px bg-gradient-to-r from-white to-transparent" />
+                                <h3 className="text-xl font-medium text-white">Education & Certifications</h3>
+                            </div>
+
+                            <div className="space-y-6">
+                                {educationItems.map((edu) => (
+                                    <EducationCard
+                                        key={edu.id}
+                                        edu={edu}
+                                        isExpanded={expandedCard === edu.id}
+                                        onToggle={() => setExpandedCard(expandedCard === edu.id ? null : edu.id)}
+                                    />
+                                ))}
+                            </div>
+                        </motion.div>
+                    </div>
+                </motion.div>
+
+                {/* NEW: Education Logos Showcase */}
+                <motion.div
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.5 }}
+                    className="relative z-20 mt-80 md:mt-80">
+
+                    <div className="text-center mb-12">
+                        <div className="inline-flex items-center gap-4 mb-6">
+                            <div className="w-12 h-px bg-gradient-to-r from-transparent to-white" />
+                            <h3 className="text-2xl md:text-3xl font-medium text-white">Educational Affiliations</h3>
+                            <div className="w-12 h-px bg-gradient-to-r from-white to-transparent" />
+                        </div>
+                        <p className="text-gray-400 max-w-2xl mx-auto">
+                            Recognized partnerships with leading educational institutions
+                        </p>
+                    </div>
+
+                    {/* Logo Carousel Grid */}
+                    <div className="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8">
+                        {educationLogos.map((logo, index) => (
+                            <LogoCard key={logo.id} logo={logo} index={index} />
+                        ))}
+                    </div>
+
+                    {/* Optional: Connection lines visualization */}
+                    <div className="relative mt-12 pt-12 border-t border-white/10">
+                        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                            <div className="w-4 h-4 rounded-full bg-blue-500/20 border border-blue-500/40" />
+                        </div>
+                        <p className="text-center text-sm text-gray-500">
+                            Formal educational pathways and partnerships
+                        </p>
+                    </div>
+                </motion.div>
+
+                {/* Contact CTA
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.4 }}
+                    className="max-w-2xl mx-auto mt-20 text-center">
+                    <p className="text-gray-400 mb-6">Interested in working together?</p>
+                    <a
+                        href="#contact"
+                        className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-medium text-lg transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/25 hover:scale-105">
+                        <span>Get In Touch</span>
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+                </motion.div> */}
+            </div>
+
+                    {/* Scroll Indicator */}
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ delay: 0.8, duration: 0.6 }}
+                        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+                    >
+                        <div className="flex flex-col items-center gap-2">
+                            <div className="text-xs text-gray-500 tracking-widest">CONTINUE</div>
+                            <motion.div
+                                animate={{ y: [0, 8, 0] }}
+                                transition={{ repeat: Infinity, duration: 1.5 }}
+                                className="w-px h-10 bg-gradient-to-b from-white via-gray-400 to-transparent"
+                            />
+                        </div>
+                    </motion.div>
+        </section>
+    );
+}
+
+// Education Card Component
+function EducationCard({ edu, isExpanded, onToggle }) {
+    return (
+        <motion.div
+            layout
+            className={`rounded-xl border transition-all duration-300 overflow-hidden cursor-pointer
+        ${isExpanded ? 'bg-white/10 border-white/20' : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/15'}`}
+            onClick={onToggle}
+        >
+            <div className="p-6">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+
+                    <div className="flex items-start gap-4">
+                        {/* Logo/Icon */}
+                        <div className={`w-12 h-12 rounded-xl ${edu.color} flex items-center justify-center`}>
+                            {edu.icon}
+                        </div>
+
+                        {/* Education Details */}
+                        <div className="flex-1 min-w-0">
+                            <div className="flex flex-wrap items-center gap-2 mb-1">
+
+                                <h4 className="text-base sm:text-lg font-medium text-white leading-snug">
+                                    {edu.institution}
+                                </h4>
+
+                                <span className="text-sm text-gray-400 px-2 py-1 rounded-full bg-white/5">
+                                    {edu.period}
+                                </span>
+                            </div>
+
+                            <p className="text-gray-300 mb-1">{edu.degree}</p>
+
+                            {edu.affiliation && (
+                                <p className="text-sm text-gray-400 block sm:inline break-words">
+                                    {edu.affiliation}
+                                </p>
+                            )}
+
+
+                            {/* Certificate Link */}
+                            <div className="mt-3">
+                                <a
+                                    href={edu.certificateLink}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors duration-300"
+                                >
+                                    <FaExternalLinkAlt className="w-3 h-3" />
+                                    View Certificate
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Expand/Collapse Button */}
+                    <motion.div
+                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"
+                    >
+                        <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </motion.div>
+                </div>
+
+                {/* Expandable Content */}
+                <motion.div
+                    initial={false}
+                    animate={{ height: isExpanded ? 'auto' : 0, opacity: isExpanded ? 1 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                >
+                    <div className="pt-6 mt-6 border-t border-white/10">
+                        <h5 className="text-sm text-gray-400 mb-4 tracking-widest">COURSES & MODULES</h5>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                            {edu.modules.map((module, idx) => (
+                                <div
+                                    key={idx}
+                                    className="px-3 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors duration-300"
+                                >
+                                    <p className="text-sm text-gray-300">{module}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </motion.div>
+            </div>
+        </motion.div>
+    );
+}
+
+// Logo Card Component
+function LogoCard({ logo, index }) {
+    return (
+        <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            whileHover={{ y: -6 }}
+
+            className="group relative w-full"
+
+        >
+            <div className={`p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/2 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all duration-300 h-full flex flex-col items-center justify-center ${logo.color}`}>
+
+                {/* Logo Container */}
+                <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl bg-white/10 flex items-center justify-center mb-4 p-3">
+                    <img
+                        src={logo.logo}
+                        alt={logo.name}
+                        className="w-full h-full object-contain"
+                    />
+                </div>
+
+
+                {/* Institution Name */}
+                <h4 className="text-lg font-medium text-white text-center mb-2">
+                    {logo.name}
+                </h4>
+
+                {/* Description */}
+                <p className="text-sm text-gray-400 text-center">
+                    {logo.description}
+                </p>
+
+                {/* Hover effect border */}
+                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-[1px]">
+                    <div className="w-full h-full rounded-2xl bg-gradient-to-br from-white/30 to-transparent" />
+                </div>
+            </div>
+        </motion.div>
+    );
+}
